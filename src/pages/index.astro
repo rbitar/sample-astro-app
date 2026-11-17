@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+
+const framework = "Astro";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <title>{framework}</title>
+  </head>
+  <body>
+    <main class="flex min-h-screen flex-col items-center justify-center gap-6 bg-white px-6 py-12 text-center text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+      <img src="/logo.svg" alt="" class="size-16" />
+      <div>
+        <h1 class="text-3xl font-semibold tracking-tight">{framework}</h1>
+        <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          Edit <code class="font-mono text-zinc-900 dark:text-zinc-100">src/pages/index.astro</code> and save to update this page.
+        </p>
+      </div>
+      <div class="relative flex flex-wrap items-center justify-center gap-3">
+        <button id="count" type="button" class="h-10 rounded-lg px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 border border-zinc-200 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-900">
+          Count is <span class="tabular-nums">0</span>
+        </button>
+        <button id="send" type="button" class="h-10 rounded-lg px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 bg-accent-strong text-white hover:opacity-90">Send request</button>
+        <pre id="response" hidden class="absolute left-1/2 top-full mt-6 w-max max-w-[calc(100vw-3rem)] -translate-x-1/2 overflow-auto rounded-lg bg-zinc-100 p-4 text-left font-mono text-xs dark:bg-zinc-900" aria-live="polite"></pre>
+      </div>
+    </main>
+    <script is:inline>
+      let count = 0;
+      const countButton = document.getElementById("count");
+      countButton.addEventListener("click", () => {
+        count += 1;
+        countButton.querySelector("span").textContent = String(count);
+      });
+
+      const sendButton = document.getElementById("send");
+      const response = document.getElementById("response");
+      sendButton.addEventListener("click", async () => {
+        sendButton.disabled = true;
+        sendButton.textContent = "Sending…";
+        try {
+          const result = await fetch("/api/hello");
+          response.textContent = JSON.stringify(await result.json(), null, 2);
+        } catch (error) {
+          response.textContent = error instanceof Error ? error.message : String(error);
+        } finally {
+          response.hidden = false;
+          sendButton.disabled = false;
+          sendButton.textContent = "Send request";
+        }
+      });
+    </script>
+  </body>
+</html>
