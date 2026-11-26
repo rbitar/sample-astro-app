@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Counter from "../components/Counter";
 
 const title = "Hello from Codex";
 ---
@@ -22,21 +23,12 @@ const title = "Hello from Codex";
         </p>
       </div>
       <div class="relative flex flex-wrap items-center justify-center gap-3">
-        <button id="count" type="button" class="h-10 rounded-lg px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 border border-zinc-200 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-900">
-          Count is <span class="tabular-nums">0</span>
-        </button>
+        <Counter client:load initial={0} />
         <button id="send" type="button" class="h-10 rounded-lg px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 bg-accent-strong text-white hover:opacity-90">Send request</button>
         <pre id="response" hidden class="absolute left-1/2 top-full mt-6 w-max max-w-[calc(100vw-3rem)] -translate-x-1/2 overflow-auto rounded-lg bg-zinc-100 p-4 text-left font-mono text-xs dark:bg-zinc-900" aria-live="polite"></pre>
       </div>
     </main>
     <script is:inline>
-      let count = 0;
-      const countButton = document.getElementById("count");
-      countButton.addEventListener("click", () => {
-        count += 1;
-        countButton.querySelector("span").textContent = String(count);
-      });
-
       const sendButton = document.getElementById("send");
       const response = document.getElementById("response");
       sendButton.addEventListener("click", async () => {
